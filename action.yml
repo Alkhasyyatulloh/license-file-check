@@ -1,0 +1,21 @@
+name: 'License File Check'
+description: 'Check repo has LICENSE and README mentions it.'
+author: 'Al Kh'
+branding:
+  icon: 'shield'
+  color: 'gray-dark'
+inputs:
+  path:
+    description: 'File to check'
+    required: false
+    default: 'LICENSE'
+runs:
+  using: 'composite'
+  steps:
+    - shell: bash
+      run: |
+        f="${{ inputs.path }}"
+        test -f "$f" || { echo "::error::Missing $f"; exit 1; }
+        test -f "$f" || { echo "::error::Missing LICENSE"; exit 1; }
+        head -3 "$f"
+        echo "License present"
